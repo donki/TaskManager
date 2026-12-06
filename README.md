@@ -67,32 +67,30 @@ El banco entero se lanza con un solo `dotnet test TaskManager.Pruebas.slnx` (tre
 
 | Fecha | Pruebas | Cobertura de lo instrumentado | Cobertura sobre toda la app | Tiempo del banco |
 |---|---|---|---|---|
+| 2026-12-06 | 493 (pasan todas: 280 + 132 + 81) | — | **95,0 %** (11 823 de 12 445 líneas ejecutables)† | ≈6 min 27 s con cobertura, uno tras otro (núcleo 37 s, móvil 52 s, Windows 2 min 50 s; con el equipo muy cargado) |
 | 2026-11-16 | 489 (pasan todas: 280 + 129 + 80) | sin medir en esta tanda | sin medir en esta tanda | ≈2 min 35 s sin cobertura (el de Windows; núcleo 11 s, móvil 42 s) |
 | 2026-10-07 | 454 (pasan todas: 262 + 115 + 77) | 97,0 % (7972 de 8222 líneas) | **95,5 %** (7972 de 8349 líneas) | ≈3 min 30 s con cobertura (los tres a la vez; el de Windows marca el tiempo) |
 | 2026-10-06 | 452 (pasan todas: 262 + 113 + 77) | 97,0 % (7943 de 8186 líneas) | **95,5 %** (7943 de 8313 líneas) | ≈3 min 40 s con cobertura (los tres a la vez; el de Windows marca el tiempo) |
 | 2026-10-03 | 427 (pasan todas: 255 + 97 + 75) | 97,5 % (7878 de 8081 líneas) | **96,1 %** (7878 de 8199 líneas) | ≈2 min 20 s (los tres a la vez; el de Windows marca el tiempo) |
 | 2026-09-30 | 254 (pasan todas) | 97,3 % (3919 de 4026 líneas) | ≈39 % (3919 de ≈10 000 líneas) | ≈11 s |
 
-**Cómo se cuenta «toda la app»** (`tools/cobertura-app.py`, desde el 2026-10-03): todos los `.cs`
-de `TaskManager.Core`, `TaskManager.Mobile` y `TaskManager.Desktop` (fuera `obj/`, `bin/`, `*.g.cs`,
-`*.Designer.cs` y los proyectos de pruebas). Solo cuentan las líneas con **sentencias**, que es lo
-que coverlet mide: no cuentan llaves sueltas, `using`, `namespace`, atributos, constantes, campos sin
-valor, firmas de métodos ni el interior de interfaces y enum. De los ficheros que compila el banco se
-toman las líneas que marca coverlet (sin excluir `CompilerGeneratedAttribute`, así que cuentan los
-métodos `async` y las lambdas); los que el banco no compila (`Platforms/Android`) se cuentan con
-esas reglas y entran enteros como **no cubiertos**, igual que lo que va bajo `#if ANDROID` en un
-fichero común (el banco del móvil compila `net10.0`). En lo instrumentado, las reglas y coverlet
-difieren en un 1 %. La cifra del 2026-09-30 contaba también llaves y declaraciones; con la
-cuenta nueva aquel banco daba el 36,8 %.
+† Desde el 2026-12-06 con la **medida común** de General §8.6 (solo código ejecutable,
+`Mobile/Shared/cobertura-app.py`, la misma que el resto de apps): de los ficheros que compila algún
+banco cuentan las líneas que marca coverlet (los tres informes se juntan: una línea está cubierta si
+lo está en alguno); lo que ningún banco compila (`Platforms/Android` y lo que va bajo `#if ANDROID`,
+porque el banco del móvil compila `net10.0`) se estima con las mismas reglas y entra **sin cubrir**.
+Hasta el 2026-10-07 se contaba con el script propio `tools/cobertura-app.py` (ya borrado), con
+reglas parecidas; el cambio de medida y el código nuevo (de 8349 a 12 445 líneas ejecutables) dejan
+la cifra en el 95,0 %.
 
-Lo que queda sin cubrir (321 líneas): el código nativo de Android (`Platforms/Android`, ≈125: avisos,
+Lo que queda sin cubrir (622 líneas): el código nativo de Android (`Platforms/Android`: avisos,
 sincronización de fondo, actividad), las llamadas finales a Windows de verdad (registro, navegador,
 portapapeles, captura), el arranque de MAUI en el móvil y ramas defensivas que no se dan.
 
 ```
-dotnet test TaskManager.Pruebas.slnx
-dotnet test TaskManager.Pruebas.slnx --collect:"XPlat Code Coverage" --results-directory cobertura
-python tools/cobertura-app.py cobertura --detalle
+dotnet test TaskManager.Pruebas.slnx      # solo las pruebas
+pwsh tools/cobertura.ps1                  # pruebas + cobertura de toda la app + tiempo
+pwsh tools/cobertura.ps1 --detalle        # y la cifra de cada fichero
 ```
 
 Las pruebas de interfaz en el dispositivo (Appium, `TaskManager.UITests`) van aparte: ver su README.

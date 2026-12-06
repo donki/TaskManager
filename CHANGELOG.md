@@ -2,6 +2,25 @@
 
 Formato de versión `AAAA.MM.DD.NN` (constitución Mobile 3): el contador del día a dos cifras, el mismo que cierra el versionCode.
 
+## Sin versión nueva (2026-12-06) — Cobertura con la medida común
+
+**Castellano**
+
+- Solo pruebas: la cobertura de toda la app se mide ahora con el script común
+  `Mobile/Shared/cobertura-app.py` (General §8.6: solo código ejecutable), desde `tools/cobertura.ps1`,
+  que pasa los tres bancos y junta sus informes. Se borra el script propio `tools/cobertura-app.py`.
+  493 pruebas, todas pasan; **95,0 %** de toda la app (11 823 de 12 445 líneas ejecutables). Baja del
+  95,5 % del 2026-10-07 por el cambio de medida (lo que ningún banco compila —Android— se estima con
+  las reglas de coverlet) y por el código nuevo desde entonces, no por pruebas que falten.
+
+**English**
+
+- Tests only: whole-app coverage now uses the shared script `Mobile/Shared/cobertura-app.py`
+  (General §8.6: executable code only) through `tools/cobertura.ps1`, which runs the three test suites
+  and merges their reports; the old `tools/cobertura-app.py` is removed. 493 tests, all passing;
+  **95.0 %** of the whole app (11,823 of 12,445 executable lines), down from 95.5 % on 2026-10-07
+  because of the new measure and the code added since.
+
 ## 2026.11.23.00 — El «+» vuelve a abrir el formulario
 
 Android `2026.11.23.00` (Windows sigue en `2026.11.16.0`)

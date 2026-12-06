@@ -35,3 +35,6 @@ oauth.local.props
 releases/
 
 supabase/.temp/
+
+# Resultados de las pruebas y la cobertura (tools/cobertura.ps1)
+TestResults/
