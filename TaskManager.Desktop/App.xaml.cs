@@ -71,6 +71,8 @@ public partial class App : Application
     internal async Task ArrancarAsync(string[] args)
     {
         InstalarGestorDeErrores();
+        // El menu de cortar, copiar y pegar de los cuadros de texto, con el aspecto comun (General 6.14).
+        TextMenu.Install(Localization.Loc.Get);
 
 #if DEBUG
         // Solo en Debug: «--preview-novedades [es|en]» enseña Acerca de y las Novedades con una

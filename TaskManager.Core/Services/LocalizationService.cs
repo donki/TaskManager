@@ -60,6 +60,10 @@ public sealed class LocalizationService
 
     private static readonly Dictionary<string, string> English = new(StringComparer.Ordinal)
     {
+        ["TextCut"] = "Cut",
+        ["TextCopy"] = "Copy",
+        ["TextPaste"] = "Paste",
+        ["TextSelectAll"] = "Select all",
         // --- Menu y pantallas ---
         ["AppName"] = "Task Manager",
         ["MenuMyDay"] = "My Day",
@@ -476,6 +480,10 @@ public sealed class LocalizationService
 
     private static readonly Dictionary<string, string> Spanish = new(StringComparer.Ordinal)
     {
+        ["TextCut"] = "Cortar",
+        ["TextCopy"] = "Copiar",
+        ["TextPaste"] = "Pegar",
+        ["TextSelectAll"] = "Seleccionar todo",
         ["AppName"] = "Task Manager",
         ["MenuMyDay"] = "Mi Día",
         ["MenuMyTasks"] = "Mis tareas",

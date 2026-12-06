@@ -2,6 +2,23 @@
 
 Formato de versión `AAAA.MM.DD.NN` (constitución Mobile 3): el contador del día a dos cifras, el mismo que cierra el versionCode.
 
+## 2026.12.07.00 — Menú de los cuadros de texto en Windows
+
+Windows `2026.12.7.0` (Android sigue en `2026.11.23.00`)
+
+**Castellano**
+
+- Windows: **botón derecho en cualquier cuadro de texto** (título, notas, buscar, pasos…): Cortar,
+  Copiar, Pegar y Seleccionar todo, con sus iconos, en el idioma de la aplicación y con el aspecto de
+  los demás menús, en claro y en oscuro, en vez del menú gris de Windows. Lo que no se puede hacer
+  sale apagado.
+
+**English**
+
+- Windows: **right-click on any text box** (title, notes, search, steps…): Cut, Copy, Paste and
+  Select all, with their icons, in the app's language and with the look of the other menus, in light
+  and dark, instead of the grey Windows menu. What can't be done is greyed out.
+
 ## Sin versión nueva (2026-12-06) — Cobertura con la medida común
 
 **Castellano**

@@ -67,6 +67,7 @@ El banco entero se lanza con un solo `dotnet test TaskManager.Pruebas.slnx` (tre
 
 | Fecha | Pruebas | Cobertura de lo instrumentado | Cobertura sobre toda la app | Tiempo del banco |
 |---|---|---|---|---|
+| 2026-12-07 | 494 (280 + 132 + 82; solo se ha vuelto a pasar el de Windows, todo en verde, también `AppTests`, que abre las ventanas) | sin medir en esta tanda | sin medir en esta tanda | ≈2 min 41 s sin cobertura (el de Windows, con el equipo muy cargado) |
 | 2026-12-06 | 493 (pasan todas: 280 + 132 + 81) | — | **95,0 %** (11 823 de 12 445 líneas ejecutables)† | ≈6 min 27 s con cobertura, uno tras otro (núcleo 37 s, móvil 52 s, Windows 2 min 50 s; con el equipo muy cargado) |
 | 2026-11-16 | 489 (pasan todas: 280 + 129 + 80) | sin medir en esta tanda | sin medir en esta tanda | ≈2 min 35 s sin cobertura (el de Windows; núcleo 11 s, móvil 42 s) |
 | 2026-10-07 | 454 (pasan todas: 262 + 115 + 77) | 97,0 % (7972 de 8222 líneas) | **95,5 %** (7972 de 8349 líneas) | ≈3 min 30 s con cobertura (los tres a la vez; el de Windows marca el tiempo) |
