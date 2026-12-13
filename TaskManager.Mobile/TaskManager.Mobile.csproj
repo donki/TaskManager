@@ -36,8 +36,8 @@
     <ApplicationId>com.socratic.taskmanager</ApplicationId>
 
     <!-- Versions (constitucion A.4: ambos valores en sincronia, esquema de fecha) -->
-    <ApplicationDisplayVersion>2026.11.23.00</ApplicationDisplayVersion>
-    <ApplicationVersion>2026112300</ApplicationVersion>
+    <ApplicationDisplayVersion>2026.12.13.00</ApplicationDisplayVersion>
+    <ApplicationVersion>2026121300</ApplicationVersion>
 
     <AcceptAndroidSDKLicenses>true</AcceptAndroidSDKLicenses>
 
@@ -116,5 +116,20 @@
 
   <!-- Firma Release centralizada: la MISMA clave que File Manager (constitucion Mobile 2). -->
   <Import Project="..\..\Shared\signing.props" />
+
+	<!-- Tambien 32 bits: sin esto .NET 10 solo mete arm64/x64 y los moviles de 32 bits no descargan. -->
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+	</PropertyGroup>
+
+	<!-- R8 reduce y ofusca el DEX (aviso de Play del 2026-12-10: >10 MB sin optimizar). Las clases
+	     puente de .NET (crc64...) se conservan solas; lo que haga falta por reflexion va en
+	     Platforms\Android\proguard.cfg. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<AndroidLinkTool>r8</AndroidLinkTool>
+	</PropertyGroup>
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<ProguardConfiguration Include="Platforms\Android\proguard.cfg" />
+	</ItemGroup>
 
 </Project>

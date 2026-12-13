@@ -2,6 +2,15 @@
 
 Formato de versión `AAAA.MM.DD.NN` (constitución Mobile 3): el contador del día a dos cifras, el mismo que cierra el versionCode.
 
+## 2026.12.13.00 (2026121300)
+
+### Cambiado
+- **Código DEX reducido con R8** (aviso de Google Play del 2026-12-10: más de 10 MB de DEX sin
+  optimizar, plazo 15-2-2027): `AndroidLinkTool=r8` en Release y reglas propias en
+  `Platforms/Android/proguard.cfg`. El DEX pasa de 16,2 MB a 8,09 MB. Probada en un móvil real
+  con Android 16 (inicio de sesión con Google hasta el navegador, sin cuenta, tarea rápida, formulario, marcar hecha, calendario y tablero): sin cierres.
+- El paquete lleva también 32 bits (`armeabi-v7a`), para los móviles con Android de 32 bits.
+
 ## 2026.12.07.00 — Menú de los cuadros de texto en Windows
 
 Windows `2026.12.7.0` (Android sigue en `2026.11.23.00`)
